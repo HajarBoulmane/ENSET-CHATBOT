@@ -4,6 +4,8 @@ Application Streamlit de discussion, de comparaison et d'évaluation de LLMs ex�
 
 TP « Amélioration et évaluation d'un chatbot basé sur des LLMs locaux » (Pre. Ouhmida), réalisé par **Hajar Boulmane**, filière GLSID, ENSET Mohammedia.
 
+Le rapport technique du TP est fourni dans `Rapport_TP_LLM_BoulmaneHajar.pdf`.
+
 ## Fonctionnalités
 
 - **Conversations** : création, consultation, suppression, export TXT/JSON et sauvegarde sur disque.
@@ -16,7 +18,7 @@ TP « Amélioration et évaluation d'un chatbot basé sur des LLMs locaux » (Pr
 ## Structure
 
 ```text
-TP-LLM/
+ENSET-CHATBOT/
 ├── app.py                  # Interface Streamlit
 ├── modules/
 │   ├── chat.py             # Mode conversation
@@ -37,8 +39,8 @@ TP-LLM/
 ## Installation
 
 ```bash
-git clone https://github.com/HajarBoulmane/TP-LLM.git
-cd TP-LLM
+git clone https://github.com/HajarBoulmane/ENSET-CHATBOT.git
+cd ENSET-CHATBOT
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -102,21 +104,22 @@ Machine : Dell Latitude E7270, Intel Core i5-6300U @ 2,40 GHz (4 threads), 7,6 G
 
 Paramètres : température 0,7, top-k 40, top-p 0,9, maximum 512 tokens. Modèles importés depuis les fichiers GGUF Q4_K_M ci-dessus.
 
-Moyennes sur cinq questions (une exécution par question) :
+Moyennes sur 50 exécutions (5 tâches × 5 exécutions × 2 modèles) :
 
 | Indicateur | Llama 3.2 1B | Qwen 0.5B |
 |---|---|---|
-| Temps de réponse (s) | 17,66 | 4,70 |
-| TTFT (s) | 0,54 | 0,21 |
-| Tokens générés | 237 | 144 |
-| Vitesse (tokens/s) | 14,43 | 32,65 |
-| CPU moyen (%) | 64,0 | 67,9 |
-| RAM système moyenne (%) | 76,5 | 74,8 |
+| Temps de réponse (s) | 18,87 | 5,44 |
+| TTFT (s) | 0,76 | 0,25 |
+| Tokens générés | 226 | 153 |
+| Vitesse (tokens/s) | 13,21 | 31,81 |
+| CPU moyen (%) | 71,75 | 69,25 |
+| RAM système moyenne (%) | 79,47 | 75,20 |
 
-Qwen 0.5B est plus rapide sur cette machine. Ces mesures n'évaluent pas la qualité des réponses.
+Qwen 0.5B est plus rapide sur cette machine. Ces mesures n'évaluent pas la qualité des réponses : l'analyse qualitative est détaillée dans le rapport.
 
 ## Limites
 
 - Les valeurs CPU et RAM concernent le système entier, pas uniquement le modèle.
 - Le suivi GPU ne prend en charge que les cartes NVIDIA (`nvidia-smi`).
-- Une seule exécution par question : les mesures peuvent varier.
+- Cinq exécutions par tâche et par modèle, sans écart-type : les mesures peuvent varier selon la charge de la machine.
+- Résultats obtenus sur une seule machine, non généralisables.
